@@ -63,13 +63,20 @@ def main():
         sys.exit(f"manifest.py: tag {tag} says {version} but the package "
                  f"({c['PROJECT_VERSION_FILE']}) says {project}")
 
+    # RFC 0043 claim: "<plugin id>=<oldest version>" pairs, one per plugin that makes one.
+    claims = dict(p.split('=', 1) for p in c.get('OPENS_STATE_FROM', '').split())
     plugins = []
     for pair in c['PLUGINS'].split():
         spec, kind = pair.split('=', 1)
         path, _, plugin_id = spec.partition('@')
         plugin = descriptor(path, plugin_id or None)
-        plugins.append({'format': 'clap', 'id': plugin['id'], 'version': plugin['version'],
-                        'name': plugin['name'], 'kind': kind})
+        row = {'format': 'clap', 'id': plugin['id'], 'version': plugin['version'],
+               'name': plugin['name'], 'kind': kind}
+        if plugin['id'] in claims:
+            row['opensStateFrom'] = claims.pop(plugin['id'])
+        plugins.append(row)
+    if claims:
+        sys.exit(f"manifest.py: OPENS_STATE_FROM names {sorted(claims)}, not plugins of this package")
 
     builds = []
     for name in sorted(os.listdir(dist)):
