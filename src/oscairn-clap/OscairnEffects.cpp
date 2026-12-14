@@ -268,7 +268,7 @@ const std::vector<Category> &categories()
     static const std::vector<Category> all = [] {
         std::vector<Category> c;
         Category reverb{{CLAP_VERSION_INIT, "org.oscairn.effects.reverb", "Oscairn FX Reverb",
-                         "Oscairn", "https://github.com/oscairn/sst-effects", "", "", "0.7.1",
+                         "Oscairn", "https://github.com/oscairn/sst-effects", "", "", "0.7.2",
                          "Reverbs, one mode per algorithm", reverbFeatures},
                         {},
                         2,
