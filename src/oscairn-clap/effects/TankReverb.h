@@ -80,7 +80,7 @@ inline constexpr Fit hallB{
     {{2, 0, 1, 2}, {2, 0, 1, 2}},
     {{0, 0.37, 0.21, 0.63}, {0, 0.41, 0.27, 0.58}},
     {{0.6785, -1.666, -1.667, -1.062}, {-0.06607, 0.5574, -1.355, -1.198}},
-    0.1113, 0.9262, -0.07286, 1, 500, 1.235, 0.6589, 1.46, -6};
+    0.1113, 0.9262, -0.07286, 1, 500, 1.235, 0.6589, 1.46, -7.72}; // level: -6 less the 1.72 dB measured over the reference (send-abs 2026-11-28, steady tone, 127/127: ours +0.44, reference -1.28 dB)
 
 // Stage A: the reference's stage, the same program with other constants.
 inline constexpr Fit stageA{
@@ -114,7 +114,7 @@ inline constexpr Fit hallC{
     {{2, 0, 1, 2}, {2, 0, 1, 2}},
     {{0, 0.37, 0.21, 0.63}, {0, 0.41, 0.27, 0.58}},
     {{-0.2726, 1.299, -0.7717, 1.191}, {0.3799, 0.8679, -1.69, -0.2084}},
-    0.1314, 0.9953, 0.1167, 0.9, 499.7, 1.098, 0.7768, 1.922, -6};
+    0.1314, 0.9953, 0.1167, 0.9, 499.7, 1.098, 0.7768, 1.922, -2.47}; // level: -6 plus the 3.53 dB measured under the reference (send-abs 2026-11-28, steady tone, 127/127: ours -7.72, reference -4.19 dB)
 
 struct Settings
 {
